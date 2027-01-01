@@ -72,20 +72,20 @@ const developer = {
     lang: "Markdown",
     raw: `# CodeOrbit Tech — Batch IND1
 Duration : 1.5 Months (2 Jan – 15 Feb 2027)
-Track    : Full Stack Development
+Track    : Full Stack Development (4/4 Done!)
 
 [x] Task 1: Personal Portfolio Website
-[ ] Task 2: To-Do List Web App
-[ ] Task 3: Simple REST API with Node.js
-[ ] Task 4: User Authentication Feature`,
+[x] Task 2: TaskFlow — To-Do List Web App
+[x] Task 3: NotesFlow — Simple REST API
+[x] Task 4: AuthShield — User Authentication`,
     html: `<span class="tok-key"># CodeOrbit Tech — Batch IND1</span>
 <span class="tok-cmt">Duration :</span> <span class="tok-str">1.5 Months (2 Jan – 15 Feb 2027)</span>
-<span class="tok-cmt">Track    :</span> <span class="tok-str">Full Stack Development</span>
+<span class="tok-cmt">Track    :</span> <span class="tok-str">Full Stack Development (4/4 Done!)</span>
 
 <span class="tok-str">[x]</span> Task 1: Personal Portfolio Website
-<span class="tok-num">[ ]</span> Task 2: To-Do List Web App
-<span class="tok-num">[ ]</span> Task 3: Simple REST API with Node.js
-<span class="tok-num">[ ]</span> Task 4: User Authentication Feature`,
+<span class="tok-str">[x]</span> Task 2: TaskFlow — To-Do List Web App
+<span class="tok-str">[x]</span> Task 3: NotesFlow — Simple REST API
+<span class="tok-str">[x]</span> Task 4: AuthShield — User Authentication`,
   },
 };
 
@@ -283,68 +283,71 @@ const PROJECTS = [
       "Client-side validated contact form with saved inquiry history",
     ],
     repoUrl: "https://github.com/eranderitesh/CodeOrbit_PersonalPortfolio",
-    liveUrl: "#home",
+    liveUrl: "https://eranderitesh.github.io/CodeOrbit_PersonalPortfolio/",
     isCurrentPage: true,
   },
   {
     id: "todo-list-app",
     taskNumber: "Task 02",
-    title: "To-Do List Web App",
+    title: "TaskFlow — To-Do List Web App",
     category: "Web App",
-    status: "Planned",
+    status: "Completed",
     preview: "todo",
     shortDesc:
-      "Task manager web application allowing users to add, edit, complete, and delete tasks with persistent localStorage saving across page reloads.",
+      "Clean, responsive task manager with add, edit (modal & double-click), delete with 5s Undo, drag-and-drop reorder, JSON backup, and localStorage persistence.",
     fullDesc:
-      "Designed to practice DOM state management and browser storage fundamentals using clean HTML, CSS, and Vanilla JavaScript without any external libraries.",
+      "Built as Task 2 of the CodeOrbit Tech Full Stack Development Internship using pure HTML5, CSS3, and Vanilla JavaScript. Features full CRUD persistence across browser reloads, categories, priorities, due-date badges, live search, sorting, and mobile-first styling.",
     tech: ["HTML5", "CSS3", "JavaScript", "localStorage"],
     features: [
-      "Create, inline-edit, toggle complete, and delete tasks cleanly",
+      "Add, inline/modal edit, toggle complete & delete with 5-second Undo toast",
       "Automatic persistence in browser localStorage across reloads",
-      "Clear interface with completion filters (All / Active / Done)",
-      "Responsive layout optimized for both desktop and mobile use",
+      "Categories, Priority stripes, Due Today / Overdue badges & Notes",
+      "Live search, status/category filters, sorting & drag-and-drop reorder",
+      "Export / Import JSON backup & Dark/Light theme toggle",
     ],
     repoUrl: "https://github.com/eranderitesh/CodeOrbit_TodoListApp",
-    liveUrl: "",
+    liveUrl: "https://eranderitesh.github.io/CodeOrbit_TodoListApp/",
   },
   {
     id: "simple-rest-api",
     taskNumber: "Task 03",
-    title: "Simple REST API with Node.js",
+    title: "NotesFlow — Simple REST API",
     category: "Backend",
-    status: "Planned",
+    status: "Completed",
     preview: "api",
     shortDesc:
-      "RESTful CRUD API built with Node.js and Express to add, view, update, and delete records stored in a lightweight JSON file.",
+      "Modular Node.js & Express CRUD REST API with atomic JSON file storage, search/filter/pagination, Postman collection, built-in Explorer UI, and 11/11 tests.",
     fullDesc:
-      "Backend service introducing Express routing, clean HTTP status codes, JSON request validation, thorough inline code comments, and end-to-end Postman testing.",
+      "Backend REST service built as Task 3 using Express.js layered architecture (routes, controllers, services, middleware). Uses atomic temp-write + rename on data/notes.json, strict payload validation, clean JSON error handling, and includes an interactive browser API Explorer.",
     tech: ["Node.js", "Express.js", "REST API", "JSON", "Postman"],
     features: [
-      "Full CRUD endpoints (GET, POST, PUT, DELETE) with proper status codes",
-      "Zero-database setup using an in-memory array or JSON file store",
-      "Clear inline code comments explaining each route and middleware",
-      "Tested thoroughly using Postman request collections",
+      "Full CRUD: GET, POST (201), PUT, PATCH, DELETE plus /stats & /health",
+      "Search, category/tag/pinned filters, sorting & pagination support",
+      "Atomic JSON file persistence with strict validation & error handling",
+      "Built-in Interactive API Explorer UI & importable Postman collection",
+      "11 / 11 automated integration tests passing via node:test",
     ],
-    repoUrl: "https://github.com/eranderitesh/CodeOrbit_RestAPI",
+    repoUrl: "https://github.com/eranderitesh/CodeOrbit_SimpleRestAPI",
     liveUrl: "",
   },
   {
     id: "user-auth-feature",
     taskNumber: "Task 04",
-    title: "User Authentication Feature",
+    title: "AuthShield — User Authentication",
     category: "Full Stack",
-    status: "Planned",
+    status: "Completed",
     preview: "auth",
     shortDesc:
-      "Signup and login workflow connecting a simple frontend to a Node.js/Express backend with password handling and session/token login.",
+      "End-to-end signup/login system with salted scrypt password hashing, HS256 signed tokens, revocable server sessions, HttpOnly cookies, and protected dashboard.",
     fullDesc:
-      "Full-stack authentication task focused on secure credential handling, input validation, protected route access, and end-to-end testing of registration and login flows.",
-    tech: ["Node.js", "Express.js", "Auth", "JSON", "JavaScript"],
+      "Full-stack authentication system built as Task 4 using Node.js, Express.js, JSON storage, and native crypto. Supports both HttpOnly cookies and Bearer tokens, brute-force rate limiting, profile editing, password change revocation, and 11/11 passing E2E tests.",
+    tech: ["Node.js", "Express.js", "scrypt", "JWT", "Sessions"],
     features: [
-      "User signup and login forms connected to Express backend APIs",
-      "Basic password handling and duplicate-account checks",
-      "Session / token-based login verification for protected routes",
-      "End-to-end tested signup, login, and logout workflow",
+      "Salted crypto.scrypt hashing & timingSafeEqual constant-time verification",
+      "HS256 signed JWT-format tokens backed by revocable session registry",
+      "Dual transport: HttpOnly cookies (browser) & Bearer tokens (Postman)",
+      "Brute-force rate limiting (429), password strength meter & protected dashboard",
+      "11 / 11 automated end-to-end security tests passing",
     ],
     repoUrl: "https://github.com/eranderitesh/CodeOrbit_UserAuth",
     liveUrl: "",
@@ -763,6 +766,11 @@ function initProjects() {
                 <button type="button" class="btn btn--sm btn--primary" data-open-project="${escapeHTML(project.id)}">
                   View Details
                 </button>
+                ${
+                  project.liveUrl && !project.isCurrentPage
+                    ? `<a href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">Live &nearr;</a>`
+                    : ""
+                }
                 <a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
                   GitHub &nearr;
                 </a>
@@ -827,10 +835,7 @@ function openProjectModal(project, triggerEl) {
   const content = document.getElementById("project-modal-content");
   if (!modal || !content) return;
 
-  const statusNote =
-    project.status === "Completed"
-      ? "Completed & running live right here."
-      : "Planned next on the CodeOrbit Tech internship roadmap.";
+  const statusNote = "Completed as part of the CodeOrbit Tech Full Stack Development Internship (Batch IND1).";
 
   content.innerHTML = `
     <div class="modal-project__hero">${getProjectPreviewSVG(project.preview, "modal")}</div>
@@ -855,7 +860,12 @@ function openProjectModal(project, triggerEl) {
     <p class="muted" style="font-size:0.84rem;margin-bottom:1rem;">${escapeHTML(statusNote)}</p>
 
     <div class="modal-project__actions">
-      <a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+      ${
+        project.liveUrl && !project.isCurrentPage
+          ? `<a href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Open Live Demo &nearr;</a>`
+          : ""
+      }
+      <a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${project.liveUrl && !project.isCurrentPage ? "btn--outline" : "btn--primary"}">
         Open GitHub Repo &nearr;
       </a>
       ${
