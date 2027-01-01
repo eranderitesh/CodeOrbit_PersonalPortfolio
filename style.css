@@ -726,6 +726,14 @@ code {
   min-height: 270px;
 }
 
+.code-window__body code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
 .code-window__footer {
   display: flex;
   justify-content: space-between;
