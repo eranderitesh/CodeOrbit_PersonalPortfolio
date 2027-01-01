@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal portfolio of Ritesh Vishal Erande — Full Stack Development Intern at CodeOrbit Tech (Batch IND1). Built with pure HTML5, CSS3, and Vanilla JavaScript."
+  />
+  <meta name="author" content="Ritesh Vishal Erande" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Ritesh Vishal Erande | Full Stack Developer Portfolio</title>
+
+  <!-- Inline SVG Favicon (works offline) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='%2310b981'%3ERE%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Optional Google Fonts with clean offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ritesh-portfolio-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#home" class="nav__logo" aria-label="Ritesh Vishal Erande Home">
+        <span class="logo-mark" aria-hidden="true">RE</span>
+        <span class="logo-text">Ritesh<span class="accent">.dev</span></span>
+      </a>
+
+      <ul class="nav__menu" id="nav-menu" role="list">
+        <li><a href="#home" class="nav__link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav__link" data-section="about">About Me</a></li>
+        <li><a href="#skills" class="nav__link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav__link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          title="Toggle Light / Dark theme"
+        >
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--sm btn--outline nav__resume-btn" id="open-resume-nav">
+          Resume
+        </button>
+
+        <button
+          type="button"
+          class="nav__toggle"
+          id="nav-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-bg"></div>
+        <div class="hero__glow hero__glow--1"></div>
+        <div class="hero__glow hero__glow--2"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Full Stack Intern @ CodeOrbit Tech &bull; Batch IND1</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Hi, I'm <span class="gradient-text">Ritesh Vishal Erande</span>
+          </h1>
+
+          <p class="hero__role" aria-live="polite">
+            <span class="role-prefix">Building as a </span>
+            <span class="typing-text" id="typing-text">Full Stack Developer</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero__description">
+            Final-year <strong>B.Sc. Computer Science</strong> student at SPPU, currently learning
+            <strong>Java Full Stack</strong> and building clean, responsive web apps and Node.js APIs
+            during my internship at CodeOrbit Tech.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore Projects</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn--outline" id="open-resume-hero">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>View Resume</span>
+            </button>
+          </div>
+
+          <div class="hero__socials" aria-label="Social links">
+            <a href="https://github.com/eranderitesh" target="_blank" rel="noopener noreferrer" class="social-pill" data-profile-link="github" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ritesh-erande-6ba666400" target="_blank" rel="noopener noreferrer" class="social-pill" data-profile-link="linkedin" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17V10.67H6.23V17H8.34ZM7.29 9.79A1.22 1.22 0 1 0 7.29 7.35A1.22 1.22 0 1 0 7.29 9.79ZM17.77 17V13.3C17.77 11.31 16.71 10.39 15.29 10.39C14.15 10.39 13.64 11.02 13.35 11.46V10.67H11.24C11.27 11.27 11.24 17 11.24 17H13.35V13.46C13.35 13.27 13.36 13.09 13.42 12.95C13.57 12.57 13.92 12.18 14.5 12.18C15.26 12.18 15.56 12.76 15.56 13.61V17H17.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <button type="button" class="social-pill" id="hero-copy-email" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Code Editor Profile Card -->
+        <div class="hero__visual reveal" style="--delay: 120ms;">
+          <div class="code-window" role="region" aria-label="Interactive developer profile snippet">
+            <div class="code-window__bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <div class="code-tabs" role="tablist" aria-label="Profile files">
+                <button type="button" class="code-tab active" role="tab" aria-selected="true" data-tab="profile">profile.js</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="internship">intern.md</button>
+              </div>
+              <button type="button" class="code-copy-btn" id="code-copy-btn" title="Copy snippet" aria-label="Copy code snippet">
+                Copy
+              </button>
+            </div>
+            <pre class="code-window__body" id="code-display" tabindex="0"><code></code></pre>
+            <div class="code-window__footer">
+              <span class="status-item"><span class="accent">&bull;</span> UTF-8</span>
+              <span class="status-item" id="code-lang-label">JavaScript</span>
+              <span class="status-item">Vanilla Web</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="container metrics-strip reveal" style="--delay: 200ms;">
+        <div class="metric-card">
+          <span class="metric-card__value">IND1</span>
+          <span class="metric-card__label">CodeOrbit Tech Batch</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__value">4 Tasks</span>
+          <span class="metric-card__label">Full Stack Track</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__value">0 Frameworks</span>
+          <span class="metric-card__label">Pure HTML, CSS &amp; JS</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__value">100%</span>
+          <span class="metric-card__label">Responsive &amp; Accessible</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ME SECTION ================= -->
+    <section class="about section section--alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">01 / Introduction</span>
+          <h2 class="section__title" id="about-title">About Me</h2>
+          <p class="section__subtitle">
+            Passionate about turning practical ideas into fast, clean, and dependable web experiences.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__main reveal">
+            <div class="about__card">
+              <h3>Developer Bio</h3>
+              <p>
+                I'm <strong>Ritesh Vishal Erande</strong>, a final-year <strong>B.Sc. Computer Science</strong>
+                student at <strong>Hutatma Rajguru Mahavidyalaya (SPPU, Class of 2027)</strong> and a
+                Full Stack Development Intern at <strong>CodeOrbit Tech (Batch IND1)</strong>.
+              </p>
+              <p>
+                Currently sharpening my skills in <strong>Java Full Stack</strong> alongside core web
+                fundamentals—writing semantic HTML, crafting responsive CSS layouts with Flexbox and Grid,
+                implementing clean vanilla JavaScript interactions, and building structured REST APIs using
+                Node.js and Express.
+              </p>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-item__label">Name</span>
+                  <span class="info-item__value">Ritesh Vishal Erande</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Education</span>
+                  <span class="info-item__value">B.Sc. CS (Final Year), SPPU &bull; 2027</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">College</span>
+                  <span class="info-item__value">Hutatma Rajguru Mahavidyalaya</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Currently Learning</span>
+                  <span class="info-item__value">Java Full Stack</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Intern ID</span>
+                  <span class="info-item__value mono">COT/IND1/57777</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Duration</span>
+                  <span class="info-item__value">2 Jan 2027 – 15 Feb 2027</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Location</span>
+                  <span class="info-item__value" data-profile-text="location">Pune, Maharashtra 410512</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-item__label">Email</span>
+                  <span class="info-item__value mono" data-profile-text="email">eranderitesh13@gmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pillars-grid">
+              <article class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </div>
+                <h4>Responsive UI</h4>
+                <p>Mobile-first layouts engineered to stay crisp from 360px phones to wide monitors.</p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <h4>Clean JavaScript</h4>
+                <p>Modular ES6+ logic, accessible modals, live validation, and persistent storage.</p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  </svg>
+                </div>
+                <h4>Backend APIs</h4>
+                <p>Structured Node.js &amp; Express endpoints with CRUD operations and authentication.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Internship Roadmap Timeline -->
+          <aside class="about__timeline reveal" style="--delay: 120ms;" aria-label="Internship roadmap">
+            <div class="timeline-card">
+              <h3>Internship Roadmap</h3>
+              <p class="timeline-subtitle">CodeOrbit Tech &bull; 1.5 Month Track</p>
+
+              <ol class="timeline">
+                <li class="timeline__item is-done">
+                  <span class="timeline__dot" aria-hidden="true"></span>
+                  <div class="timeline__content">
+                    <span class="timeline__meta">Jan 2027 &bull; Completed</span>
+                    <h4>Task 1: Personal Portfolio</h4>
+                    <p>Responsive portfolio in pure HTML5, CSS3, and Vanilla JS with dark/light mode &amp; modals.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__dot" aria-hidden="true"></span>
+                  <div class="timeline__content">
+                    <span class="timeline__meta">Next Milestone</span>
+                    <h4>Task 2: To-Do List Web App</h4>
+                    <p>Full task CRUD with browser <code>localStorage</code> persistence and clean task filtering.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__dot" aria-hidden="true"></span>
+                  <div class="timeline__content">
+                    <span class="timeline__meta">Backend Track</span>
+                    <h4>Task 3: Simple REST API</h4>
+                    <p>Node.js + Express CRUD service using JSON storage, documented and tested via Postman.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__dot" aria-hidden="true"></span>
+                  <div class="timeline__content">
+                    <span class="timeline__meta">By 15 Feb 2027</span>
+                    <h4>Task 4: User Authentication</h4>
+                    <p>Signup &amp; login workflow with password handling and session/token-based authentication.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section class="skills section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">02 / Capabilities</span>
+          <h2 class="section__title" id="skills-title">Skills &amp; Technologies</h2>
+          <p class="section__subtitle">
+            Core frontend, backend, and developer workflow tools powering my projects.
+          </p>
+        </div>
+
+        <!-- Skill Filter Tabs -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-skill-filter="all">All Skills</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="backend">Backend</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="tools">Tools</button>
+        </div>
+
+        <!-- Skills Grid (rendered cleanly from JS data so filtering stays DRY) -->
+        <div class="skills__grid" id="skills-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section class="projects section section--alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">03 / Selected Work</span>
+          <h2 class="section__title" id="projects-title">Projects</h2>
+          <p class="section__subtitle">
+            Explore the projects from my CodeOrbit Tech Full Stack Development track. Click any card for detailed specs.
+          </p>
+        </div>
+
+        <!-- Filter & Live Search Toolbar -->
+        <div class="projects__toolbar reveal">
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-project-filter="all">All</button>
+            <button type="button" class="filter-btn" data-project-filter="Frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-project-filter="Web App">Web App</button>
+            <button type="button" class="filter-btn" data-project-filter="Backend">Backend</button>
+            <button type="button" class="filter-btn" data-project-filter="Full Stack">Full Stack</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              placeholder="Search projects or tech (e.g. Node.js)..."
+              aria-label="Search projects"
+            />
+          </div>
+        </div>
+
+        <p class="projects__count" id="projects-count" aria-live="polite"></p>
+
+        <!-- Dynamic Projects Grid -->
+        <div class="projects__grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">04 / Get In Touch</span>
+          <h2 class="section__title" id="contact-title">Contact Me</h2>
+          <p class="section__subtitle">
+            Have feedback, collaboration ideas, or internship opportunities? Feel free to reach out.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <div class="contact-card">
+              <h3>Let's Build Something Together</h3>
+              <p>
+                I'm actively building full-stack projects and improving my engineering skills every week.
+                Reach me directly using the details below or send a message through the form.
+              </p>
+
+              <div class="contact-methods">
+                <div class="contact-method">
+                  <div class="contact-method__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-10 6L2 7" />
+                    </svg>
+                  </div>
+                  <div class="contact-method__body">
+                    <span class="contact-method__label">Email</span>
+                    <span class="contact-method__value mono" data-profile-text="email">eranderitesh13@gmail.com</span>
+                  </div>
+                  <button type="button" class="btn btn--xs btn--outline" id="contact-copy-email">Copy</button>
+                </div>
+
+                <a href="https://github.com/eranderitesh" target="_blank" rel="noopener noreferrer" class="contact-method contact-method--link" data-profile-link="github">
+                  <div class="contact-method__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                    </svg>
+                  </div>
+                  <div class="contact-method__body">
+                    <span class="contact-method__label">GitHub</span>
+                    <span class="contact-method__value" data-profile-text="githubLabel">github.com/eranderitesh</span>
+                  </div>
+                  <span class="external-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ritesh-erande-6ba666400" target="_blank" rel="noopener noreferrer" class="contact-method contact-method--link" data-profile-link="linkedin">
+                  <div class="contact-method__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17V10.67H6.23V17H8.34ZM7.29 9.79A1.22 1.22 0 1 0 7.29 7.35A1.22 1.22 0 1 0 7.29 9.79ZM17.77 17V13.3C17.77 11.31 16.71 10.39 15.29 10.39C14.15 10.39 13.64 11.02 13.35 11.46V10.67H11.24C11.27 11.27 11.24 17 11.24 17H13.35V13.46C13.35 13.27 13.36 13.09 13.42 12.95C13.57 12.57 13.92 12.18 14.5 12.18C15.26 12.18 15.56 12.76 15.56 13.61V17H17.77Z" />
+                    </svg>
+                  </div>
+                  <div class="contact-method__body">
+                    <span class="contact-method__label">LinkedIn</span>
+                    <span class="contact-method__value" data-profile-text="linkedinLabel">linkedin.com/in/ritesh-erande-6ba666400</span>
+                  </div>
+                  <span class="external-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Local demo saved inquiries history -->
+            <div class="saved-messages" id="saved-messages-panel" hidden>
+              <div class="saved-messages__header">
+                <h4>Recent Sent Messages <span class="badge-muted">Saved locally</span></h4>
+                <button type="button" class="link-danger" id="clear-messages-btn">Clear</button>
+              </div>
+              <ul class="saved-messages__list" id="saved-messages-list"></ul>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap reveal" style="--delay: 120ms;">
+            <form class="contact__form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="e.g. Aarav Kulkarni"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="name-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="email-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="Project collaboration, internship feedback..."
+                  maxlength="100"
+                />
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="message">Message <span class="req">*</span></label>
+                  <span class="char-counter" id="char-counter">0 / 500</span>
+                </div>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  maxlength="500"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+                <span class="field-error" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+                <span class="btn-label">Send Message</span>
+                <span class="spinner" hidden aria-hidden="true"></span>
+              </button>
+
+              <p class="form-note">
+                Frontend demo form: messages are validated client-side and stored locally in your browser via <code>localStorage</code>.
+              </p>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="nav__logo">
+          <span class="logo-mark" aria-hidden="true">RE</span>
+          <span class="logo-text">Ritesh<span class="accent">.dev</span></span>
+        </a>
+        <p>
+          Full Stack Development Intern at CodeOrbit Tech (Batch IND1 &bull; ID: COT/IND1/57777).
+          Crafted with pure HTML5, CSS3, and Vanilla JavaScript.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://github.com/eranderitesh" target="_blank" rel="noopener noreferrer" data-profile-link="github">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ritesh-erande-6ba666400" target="_blank" rel="noopener noreferrer" data-profile-link="linkedin">LinkedIn</a></li>
+          <li><button type="button" class="footer-btn-link" id="open-resume-footer">View Resume</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="current-year">2027</span> Ritesh Vishal Erande. Built for CodeOrbit Tech Internship.</p>
+      <span class="footer__tag mono">v1.0 &bull; No Frameworks</span>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button with Scroll Progress Ring -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="progress-ring__track" cx="22" cy="22" r="19" />
+      <circle class="progress-ring__bar" id="progress-ring-bar" cx="22" cy="22" r="19" />
+    </svg>
+    <svg class="back-to-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- ================= PROJECT DETAILS MODAL ================= -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="document">
+      <button type="button" class="modal__close" data-close-modal aria-label="Close project details">&times;</button>
+      <div id="project-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ================= RESUME / CV MODAL ================= -->
+  <div class="modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--resume" role="document">
+      <div class="modal__toolbar no-print">
+        <span class="mono muted">resume-preview.html</span>
+        <div class="modal__toolbar-actions">
+          <button type="button" class="btn btn--sm btn--primary" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="modal__close modal__close--inline" data-close-modal aria-label="Close resume preview">&times;</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet" id="resume-sheet">
+        <header class="resume-sheet__header">
+          <div>
+            <h2 id="resume-modal-title">Ritesh Vishal Erande</h2>
+            <p class="resume-sheet__role">Full Stack Development Intern</p>
+          </div>
+          <div class="resume-sheet__meta">
+            <span data-profile-text="email">eranderitesh13@gmail.com</span>
+            <span data-profile-text="location">Pune, Maharashtra 410512</span>
+            <span data-profile-text="githubLabel">github.com/eranderitesh</span>
+          </div>
+        </header>
+
+        <section class="resume-sheet__section">
+          <h3>Profile Summary</h3>
+          <p>
+            Final-year B.Sc. Computer Science student at Savitribai Phule Pune University (SPPU, Class of 2027)
+            and Full Stack Development Intern at CodeOrbit Tech (Batch IND1). Currently learning Java Full Stack
+            while building clean, responsive frontend interfaces and Node.js/Express REST APIs.
+          </p>
+        </section>
+
+        <section class="resume-sheet__section">
+          <h3>Internship Experience</h3>
+          <div class="resume-item">
+            <div class="resume-item__top">
+              <strong>Full Stack Development Intern — CodeOrbit Tech</strong>
+              <span>2 Jan 2027 – 15 Feb 2027</span>
+            </div>
+            <p class="muted">Virtual Internship Program &bull; Batch IND1 &bull; ID: COT/IND1/57777</p>
+            <ul>
+              <li>Developing responsive frontend interfaces using semantic HTML5, CSS3, and ES6+ JavaScript.</li>
+              <li>Implementing client-side state persistence with <code>localStorage</code> and form validation.</li>
+              <li>Building and testing RESTful CRUD APIs and user authentication workflows with Node.js &amp; Express.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-sheet__section">
+          <h3>Technical Skills</h3>
+          <div class="resume-skills">
+            <p><strong>Frontend:</strong> HTML5, CSS3 (Flexbox, Grid, Responsive Design), JavaScript (ES6+)</p>
+            <p><strong>Backend:</strong> Node.js, Express.js, REST APIs, JSON Storage, Authentication Basics</p>
+            <p><strong>Currently Learning:</strong> Java Full Stack Development</p>
+            <p><strong>Tools:</strong> Git, GitHub, VS Code, Postman, Chrome DevTools</p>
+          </div>
+        </section>
+
+        <section class="resume-sheet__section">
+          <h3>Key Projects</h3>
+          <ul class="resume-projects-list">
+            <li><strong>Personal Portfolio Website:</strong> Responsive framework-free portfolio with dark/light theme, live project filtering, modals, and form validation.</li>
+            <li><strong>To-Do List Web App:</strong> Task manager supporting add/edit/delete operations persisted in <code>localStorage</code>.</li>
+            <li><strong>Simple REST API with Node.js:</strong> CRUD API service tested end-to-end with Postman.</li>
+            <li><strong>User Authentication Feature:</strong> Signup/login flow with password handling and token/session management.</li>
+          </ul>
+        </section>
+
+        <section class="resume-sheet__section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <div class="resume-item__top">
+              <strong>B.Sc. in Computer Science (Final Year)</strong>
+              <span>Expected 2027</span>
+            </div>
+            <p class="muted">Hutatma Rajguru Mahavidyalaya &bull; Savitribai Phule Pune University (SPPU)</p>
+            <p class="muted">Location: Pune, Maharashtra 410512</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
